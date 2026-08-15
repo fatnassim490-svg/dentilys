@@ -1,0 +1,174 @@
+/* ===========================================================
+   Dentilys — Styles custom (complète les utilitaires Tailwind)
+   =========================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  scroll-padding-top: 90px;
+}
+
+/* --- Ancrage précis pour la section Avis (compense la hauteur du header sticky) --- */
+#avis {
+  scroll-margin-top: 100px;
+}
+
+/* --- Header : légère ombre au scroll (classe ajoutée en JS) --- */
+#site-header.header-scrolled {
+  box-shadow: 0 4px 24px -8px rgba(9, 63, 77, 0.12);
+}
+
+/* --- Liens de navigation : effet de survol élégant (couleur + soulignement animé) --- */
+.nav-link {
+  position: relative;
+  padding-bottom: 6px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.nav-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0b4f61, #2ec4b6);
+  transition: width 0.3s ease;
+}
+.nav-link:hover {
+  color: #0b4f61;
+}
+.nav-link:hover::before {
+  width: 100%;
+}
+
+/* --- Lien de nav actif (ancre visible à l'écran) --- */
+.nav-link.active-link {
+  color: #0b4f61;
+}
+.nav-link.active-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0b4f61, #2ec4b6);
+}
+/* Évite la superposition entre le soulignement "actif" (::after) et l'animation de survol (::before) */
+.nav-link.active-link::before {
+  width: 0;
+}
+
+/* --- Animations d'apparition au scroll --- */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+[data-animate="fade-in"] {
+  transform: translateY(0) scale(0.98);
+}
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===========================================================
+   Effet de survol moderne — commun à toutes les cartes du site
+   (Services, Pourquoi nous choisir, Avis, Galerie)
+   =========================================================== */
+.hover-card {
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out;
+  cursor: default;
+}
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px -10px rgba(9, 63, 77, 0.22);
+  border-color: #2ec4b6;
+}
+
+/* --- Cartes services : légère élévation au survol (complète Tailwind) --- */
+.service-card {
+  will-change: transform, box-shadow;
+}
+
+/* --- Champs de formulaire invalides --- */
+.form-input.input-error {
+  border-color: #f87171;
+  background-color: #fef2f2;
+}
+.form-input.input-error:focus {
+  --tw-ring-color: #f87171;
+}
+
+#form-success.visible-flex {
+  display: flex;
+}
+
+/* --- Badge TikTok interactif --- */
+.tiktok-link .tiktok-arrow {
+  transition: transform 0.2s ease;
+  transform: translate(0, 0);
+}
+.tiktok-link:hover .tiktok-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* --- Galerie Avant / Après --- */
+.gallery-card {
+  will-change: transform, box-shadow;
+}
+
+.gallery-photo {
+  overflow: hidden;
+}
+.gallery-photo img {
+  display: block;
+}
+
+/* Ligne de séparation nette entre les deux visuels avant/après (côte à côte) */
+.gallery-photo:first-child {
+  border-right: 3px solid #ffffff;
+}
+
+.gallery-badge {
+  position: absolute;
+  top: 14px;
+  z-index: 10;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+.gallery-badge-before {
+  left: 14px;
+  background-color: #4b5563;
+}
+.gallery-badge-after {
+  right: 14px;
+  background: linear-gradient(90deg, #0b4f61, #2ec4b6);
+}
+
+/* --- Scrollbar discrète --- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f9fa;
+}
+::-webkit-scrollbar-thumb {
+  background: #b9dde2;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8fc7ce;
+}
